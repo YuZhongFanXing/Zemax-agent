@@ -16,6 +16,15 @@ def read_native_mesh(model, object_id):
         system = app.PrimarySystem
         if not system.LoadFile(str(model), False):
             raise RuntimeError("native_model_reopen_failed")
+        if object_id is None:
+            visible = []
+            for index in range(1, system.NCE.NumberOfObjects + 1):
+                row = system.NCE.GetObjectAt(index)
+                if str(row.Type) != "NullObject" and not row.DrawData.DoNotDrawObject:
+                    visible.append(index)
+            if len(visible) != 1:
+                raise ValueError(f"Expected one visible object, found {visible}")
+            object_id = visible[0]
         if not 1 <= object_id <= system.NCE.NumberOfObjects:
             raise ValueError("invalid_native_object")
         tool = system.Tools.OpenShadedModelVisualizationExport()

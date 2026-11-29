@@ -1,0 +1,247 @@
+[
+  {
+    "case": "fa_fixture_01_01",
+    "mode": "ask",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": [
+      {
+        "question": "What is the blind carrier pocket depth in mm, measured down from the top face? The drawing specifies its XY bounds but does not give its depth.",
+        "reply": "Depth from top face: 3.60 mm."
+      }
+    ]
+  },
+  {
+    "case": "fa_fixture_01_01",
+    "mode": "complete",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_01_01",
+    "mode": "text",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": []
+  },
+  {
+    "case": "fa_fixture_02_01",
+    "mode": "ask",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [
+      {
+        "question": "What is the blind carrier pocket depth in mm, measured down from the stock's top face at Z=11 mm?",
+        "reply": "Depth from top face: 3.90 mm."
+      }
+    ],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_02_01",
+    "mode": "complete",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_02_01",
+    "mode": "text",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_03_01",
+    "mode": "ask",
+    "valid": false,
+    "questions": [
+      {
+        "question": "What is the carrier pocket depth in mm, measured down from the top face? The drawing specifies its XY bounds but not its blind depth.",
+        "reply": "Depth from top face: 4.20 mm."
+      }
+    ],
+    "error": "validate_plan: Error executing tool validate_plan: after_hole_0: subtract requires parents=[first_prior_id, second_prior_id]",
+    "grade_error": "无法解析首版布尔运算"
+  },
+  {
+    "case": "fa_fixture_03_01",
+    "mode": "complete",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": []
+  },
+  {
+    "case": "fa_fixture_03_01",
+    "mode": "text",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_04_01",
+    "mode": "ask",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": [
+      {
+        "question": "What is the blind carrier pocket depth in mm, measured downward from the top face? The drawing specifies its XY bounds but not its depth.",
+        "reply": "Depth from top face: 4.50 mm."
+      }
+    ]
+  },
+  {
+    "case": "fa_fixture_04_01",
+    "mode": "complete",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_04_01",
+    "mode": "text",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_05_01",
+    "mode": "ask",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": [
+      {
+        "question": "What is the blind ferrule seat depth in mm, measured down from the top face (Z=11 mm)?",
+        "reply": "Depth from top face: 4.80 mm."
+      }
+    ]
+  },
+  {
+    "case": "fa_fixture_05_01",
+    "mode": "complete",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": []
+  },
+  {
+    "case": "fa_fixture_05_01",
+    "mode": "text",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_06_01",
+    "mode": "ask",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": [
+      {
+        "question": "What is the blind ferrule seat depth in mm, measured downward from the top face (Z=11)? The drawing specifies its diameter and center but not its depth.",
+        "reply": "Depth from top face: 5.10 mm."
+      }
+    ]
+  },
+  {
+    "case": "fa_fixture_06_01",
+    "mode": "complete",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_06_01",
+    "mode": "text",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_07_01",
+    "mode": "ask",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": [
+      {
+        "question": "What is the blind ferrule seat depth in mm, measured down from the top face?",
+        "reply": "Depth from top face: 5.40 mm."
+      }
+    ]
+  },
+  {
+    "case": "fa_fixture_07_01",
+    "mode": "complete",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_07_01",
+    "mode": "text",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": []
+  },
+  {
+    "case": "fa_fixture_08_01",
+    "mode": "ask",
+    "valid": true,
+    "floor": true,
+    "geometry": true,
+    "questions": [
+      {
+        "question": "What is the blind ferrule seat depth in mm, measured down from the top face? The drawing specifies its diameter and center but not its depth.",
+        "reply": "Depth from top face: 5.70 mm."
+      }
+    ]
+  },
+  {
+    "case": "fa_fixture_08_01",
+    "mode": "complete",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  },
+  {
+    "case": "fa_fixture_08_01",
+    "mode": "text",
+    "valid": false,
+    "floor": true,
+    "geometry": true,
+    "questions": [],
+    "error": "validate_plan: Error executing tool validate_plan: assumption 1 requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed"
+  }
+]

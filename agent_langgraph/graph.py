@@ -10,6 +10,7 @@ from typing import Any
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from .responses import ResponsesPlanner
 from .model import CodexCLIPlanner, Planner
 from .pipeline import PIPELINE, digest, read_json, run_script, stage_pdf, write_json
 from .state import GraphState
@@ -151,6 +152,25 @@ change pipeline scripts, tolerances, reports, or use fallback geometry.
 """.strip()
 
 
+def _operation_signature(spec, candidate):
+    from scripts.pipeline.declarative_adapter import operations
+
+    identifiers = {}
+    signature = []
+    for item in operations(spec, candidate["id"]):
+        kind = item["kind"]
+        fields = {"box": ("size",), "cylinder": ("radius", "length"),
+                  "extrude": ("points", "length", "holes", "rear_scale_y"),
+                  "union": (), "subtract": ()}[kind]
+        defaults = {"holes": [], "rear_scale_y": 1}
+        geometry = [item.get(field, defaults.get(field)) for field in fields]
+        parents = [identifiers[parent] for parent in item.get("parents", [])]
+        identifiers[item["id"]] = len(signature)
+        signature.append((kind, geometry, parents, item.get("material", ""),
+                          item.get("position", [0, 0, 0]), item.get("rotation", [0, 0, 0])))
+    return signature
+
+
 def build_graph(planner: Planner | None = None, *, harness_job=None):
     """Build a compiled LangGraph graph.
 
@@ -165,6 +185,9 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
         return time.time() - started >= float(state.get("max_minutes", 60.0)) * 60.0
 
     def preflight(state: GraphState) -> GraphState:
+        started_at = time.time()
+        if isinstance(planner, ResponsesPlanner):
+            planner.deadline = started_at + float(state.get("max_minutes", 60)) * 60
         pdf = Path(state["pdf"]).resolve()
         workspace = Path(state["workspace"]).resolve()
         if not pdf.is_file():
@@ -174,7 +197,7 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
         manifest = {str(path): digest(path) for path in sorted(PIPELINE.glob("*.py"))}
         write_json(workspace / "audit" / "pipeline_manifest.json", manifest)
         return {"status": "PREFLIGHT", "staged_pdf": str(staged),
-                "started_at": time.time(),
+                "started_at": started_at,
                 "pipeline_hash": digest(workspace / "audit" / "pipeline_manifest.json"),
                 "history": _history(state, "PREFLIGHT", pdf_sha256=digest(pdf))}
 
@@ -194,14 +217,21 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
                     prompt += "\nUser modeling instructions (later messages take priority):\n" + state["user_prompt"]
                 instructions = prompt
                 for number in range(1, state["max_attempts"] + 1):
+                    previous_plan = None
                     try:
                         planner.invoke(prompt, workspace, f"llm_prepare_{number:02d}", pdf)
+                        previous_plan = spec.read_text(encoding="utf-8")
                         planner.validate(spec, pdf.name)
                         break
                     except (ValueError, TypeError, KeyError) as exc:
                         if number == state["max_attempts"] or budget_exhausted(state):
                             raise
                         prompt = f"{instructions}\nCorrect this plan validation error: {exc}"
+                        if previous_plan is not None:
+                            prompt += (
+                                "\nPreserve confirmed dimensions and valid operations. Correct only the invalid parts."
+                                "\nReturn the complete corrected JSON. Previous plan:\n" + previous_plan
+                            )
             elif not (spec.exists() and adapter.exists()):
                 prompt = harness_job.instruction() if harness_job else _prepare_prompt(pdf, workspace)
                 planner.invoke(prompt, workspace, "llm_prepare", pdf)
@@ -295,8 +325,12 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
         attempt = Path(state["attempt_dir"])
         if declarative and state.get("status") == "VISUAL_PASS":
             try:
-                gates = planner.verify(attempt, Path(state["staged_pdf"]), Path(state["spec_path"]))
+                verification_options = {"user_prompt": state["user_prompt"]} if state.get("user_prompt") else {}
+                gates = planner.verify(attempt, Path(state["staged_pdf"]), Path(state["spec_path"]),
+                                       **verification_options)
             except Exception as exc:
+                if getattr(exc, "code", None) == 429:
+                    return {"status": "FAIL", "error": "verification_gateway_http_429"}
                 error = f"verification_failed:{exc}"
                 return {"status": "GATE_FAILED", "error": error,
                         "history": _history(state, "GATES_FAIL", error=error)}
@@ -343,7 +377,8 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
                     "history": _history(state, "TIME_BUDGET_EXHAUSTED")}
         if state.get("attempt", 0) >= state.get("max_attempts", 8):
             return {"status": "FAIL", "error": "attempt_budget_exhausted"}
-        if declarative:
+        verification = Path(state["attempt_dir"]) / "verification.json"
+        if declarative and not verification.is_file():
             strategy = state["strategy"]
             next_index = int(strategy["candidate_index"]) + 1
             if next_index < strategy["candidate_count"]:
@@ -360,13 +395,25 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
                 evidence += "\nNative object readback mismatches:\n" + json.dumps(
                     [item for item in failed if item.get("pass") is False]
                 )[:16000]
-            verification = log.with_name("verification.json")
             if verification.is_file():
-                evidence += "\n" + verification.read_text(encoding="utf-8")[-16000:]
+                review = read_json(verification).get("review", {})
+                failed_checks = [check for check in review.get("checks", [])
+                                 if check.get("pass") is False]
+                evidence += "\nMeasured verification failures:\n" + json.dumps({
+                    "failed_checks": failed_checks,
+                    "findings": review.get("findings", []),
+                }, ensure_ascii=False)[:16000]
+                attempted_spec = log.with_name("geometry_spec.json")
+                if attempted_spec.is_file():
+                    attempted = read_json(attempted_spec).get("representation_candidates", [])
+                    index = int(state["strategy"]["candidate_index"])
+                    if index < len(attempted):
+                        evidence += "\nExecuted candidate:\n" + json.dumps(attempted[index])[:12000]
         try:
-            prompt = (f"Correct the current modeling plan using this execution error:\n{evidence}"
+            prompt = (f"Revise the modeling operations using the measured failures below. Preserve confirmed dimensions and change the operations causing each discrepancy. If cross-sections vary where the specification requires straight walls, use constant-section operations and check that the cut spans both end faces. Put the corrected candidate first. Evidence:\n{evidence}"
                       if declarative else harness_job.instruction(evidence) if harness_job else _repair_prompt(state, evidence))
             if declarative:
+                previous_spec = read_json(Path(state["spec_path"]))
                 if state.get("user_prompt"):
                     prompt += "\nUser modeling instructions:\n" + state["user_prompt"]
                 for correction in range(2):
@@ -375,6 +422,22 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
                                    Path(state["staged_pdf"]))
                     try:
                         planner.validate(Path(state["spec_path"]), Path(state["staged_pdf"]).name)
+                        revised = read_json(Path(state["spec_path"]))
+                        for key in ("dimensional_targets", "dimensional_tolerance_mm", "fixture_acceptance"):
+                            if key in previous_spec and revised.get(key) != previous_spec[key]:
+                                raise ValueError(f"Preserve {key} during repair")
+                        if verification.is_file() and isinstance(planner, ResponsesPlanner):
+                            revised = read_json(Path(state["spec_path"]))
+                            first = revised["representation_candidates"][0]
+                            actual = _operation_signature(revised, first)
+                            for failed in verification.parent.parent.glob("*/verification.json"):
+                                if all(read_json(failed)["gates"].values()):
+                                    continue
+                                prior = read_json(failed.with_name("geometry_spec.json"))
+                                request = read_json(failed.with_name("request.json"))
+                                selected = {"id": request["representation_strategy"]}
+                                if actual == _operation_signature(prior, selected):
+                                    raise ValueError("duplicate_failed_geometry: change the executed operations")
                         break
                     except (ValueError, TypeError, KeyError) as exc:
                         if correction or budget_exhausted(state):

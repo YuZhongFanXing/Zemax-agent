@@ -1,0 +1,3002 @@
+[
+  {
+    "case": "fa_fixture_01_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 190.42,
+    "tokens": 42021,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 148.3,
+    "tokens": 66881,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 197.92,
+    "tokens": 92293,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 116.66,
+    "tokens": 71155,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 98.66,
+    "tokens": 35910,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 174.22,
+    "tokens": 82786,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_03",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 148.83,
+    "tokens": 70689,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 77.14,
+    "tokens": 9225,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_03",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 170.92,
+    "tokens": 30129,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 303.78,
+    "tokens": 41083,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_04",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 111.81,
+    "tokens": 66557,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_04",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 299.92,
+    "tokens": 127803,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 320.42,
+    "tokens": 55609,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_05",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 218.3,
+    "tokens": 30828,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_05",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 188.84,
+    "tokens": 28885,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_06",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 368.91,
+    "tokens": 138829,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 133.44,
+    "tokens": 64107,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 269.12,
+    "tokens": 54107,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_07",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 269.8,
+    "tokens": 41492,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_07",
+    "mode": "complete",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 210.98,
+    "tokens": 35878,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_07",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 120.77,
+    "tokens": 16948,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_08",
+    "mode": "answer",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 190.78,
+    "tokens": 39171,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_08",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 124.23,
+    "tokens": 22448,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_08",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 271.5,
+    "tokens": 28867,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 132.75,
+    "tokens": 16697,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_09",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 129.44,
+    "tokens": 62738,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_09",
+    "mode": "timeout",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 113.3,
+    "tokens": 29864,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_10",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 249.78,
+    "tokens": 29487,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_10",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 122.97,
+    "tokens": 21885,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 130.48,
+    "tokens": 16919,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_11",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 172.25,
+    "tokens": 72413,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 96.88,
+    "tokens": 9170,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 192.81,
+    "tokens": 84716,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 253.98,
+    "tokens": 41920,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_12",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 130.38,
+    "tokens": 74342,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_12",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 221.75,
+    "tokens": 29148,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_13",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 128.62,
+    "tokens": 16841,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_13",
+    "mode": "complete",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 66.28,
+    "tokens": 21121,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_01_13",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 274.66,
+    "tokens": 43227,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 168.0,
+    "tokens": 96482,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 104.23,
+    "tokens": 73890,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 222.48,
+    "tokens": 94314,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 123.38,
+    "tokens": 78128,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 233.39,
+    "tokens": 35252,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 187.75,
+    "tokens": 79874,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_03",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 158.33,
+    "tokens": 16952,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 262.02,
+    "tokens": 47512,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_03",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 151.36,
+    "tokens": 79576,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 181.02,
+    "tokens": 29303,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_04",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 293.0,
+    "tokens": 140594,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_04",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 339.42,
+    "tokens": 159073,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 142.75,
+    "tokens": 30139,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_05",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 271.12,
+    "tokens": 47916,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_05",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 224.83,
+    "tokens": 91366,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_06",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 204.86,
+    "tokens": 29445,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 123.69,
+    "tokens": 21795,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 365.02,
+    "tokens": 55200,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_07",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 172.58,
+    "tokens": 28601,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_07",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 256.48,
+    "tokens": 48143,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_07",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 179.91,
+    "tokens": 94523,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_08",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 107.42,
+    "tokens": 81212,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_08",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 230.33,
+    "tokens": 127751,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_08",
+    "mode": "timeout",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 110.83,
+    "tokens": 26194,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 134.33,
+    "tokens": 16769,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_09",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 144.44,
+    "tokens": 21869,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_09",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 180.44,
+    "tokens": 16782,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_10",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 143.14,
+    "tokens": 29912,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_10",
+    "mode": "complete",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 210.73,
+    "tokens": 56445,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 222.86,
+    "tokens": 29911,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_11",
+    "mode": "answer",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 175.05,
+    "tokens": 28314,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 96.17,
+    "tokens": 9093,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 132.64,
+    "tokens": 16942,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 101.41,
+    "tokens": 17084,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_12",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 134.08,
+    "tokens": 71554,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_12",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 150.64,
+    "tokens": 79738,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_13",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 211.67,
+    "tokens": 42158,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_13",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 115.2,
+    "tokens": 21348,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_02_13",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 203.94,
+    "tokens": 29500,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 286.91,
+    "tokens": 94336,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 106.02,
+    "tokens": 65375,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 207.52,
+    "tokens": 85354,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 161.41,
+    "tokens": 70349,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 105.77,
+    "tokens": 63195,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 211.34,
+    "tokens": 70550,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_03",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 112.77,
+    "tokens": 29241,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 124.77,
+    "tokens": 62519,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_03",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 160.2,
+    "tokens": 70122,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 125.11,
+    "tokens": 72917,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_04",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 141.16,
+    "tokens": 77773,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_04",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 154.98,
+    "tokens": 84197,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 122.5,
+    "tokens": 70724,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_05",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 114.88,
+    "tokens": 62758,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_05",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 163.73,
+    "tokens": 29070,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_06",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 130.58,
+    "tokens": 81780,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 243.84,
+    "tokens": 34789,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 224.97,
+    "tokens": 29673,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_07",
+    "mode": "answer",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 90.08,
+    "tokens": 30830,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_07",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 127.72,
+    "tokens": 21050,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_07",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 159.38,
+    "tokens": 83750,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_08",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 88.12,
+    "tokens": 16694,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_08",
+    "mode": "complete",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 71.72,
+    "tokens": 21800,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_08",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 256.19,
+    "tokens": 139429,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 121.22,
+    "tokens": 71105,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_09",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 141.23,
+    "tokens": 20528,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_09",
+    "mode": "timeout",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 102.64,
+    "tokens": 29249,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_10",
+    "mode": "answer",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 156.94,
+    "tokens": 38305,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_10",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 100.91,
+    "tokens": 64596,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 215.55,
+    "tokens": 28824,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_11",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 317.72,
+    "tokens": 53506,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 128.75,
+    "tokens": 64564,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 133.95,
+    "tokens": 16584,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 197.25,
+    "tokens": 29149,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_12",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 111.7,
+    "tokens": 63530,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_12",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 301.26,
+    "tokens": 42627,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_13",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 96.58,
+    "tokens": 16602,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_13",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 130.84,
+    "tokens": 20702,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_03_13",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 204.19,
+    "tokens": 28236,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 148.11,
+    "tokens": 82641,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 269.48,
+    "tokens": 126683,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 168.52,
+    "tokens": 93694,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 114.7,
+    "tokens": 78990,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 244.97,
+    "tokens": 137926,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 157.56,
+    "tokens": 78489,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_03",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 92.11,
+    "tokens": 16687,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 107.2,
+    "tokens": 70044,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_03",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 211.41,
+    "tokens": 89876,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 140.88,
+    "tokens": 82721,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_04",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 95.28,
+    "tokens": 8977,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_04",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 195.33,
+    "tokens": 94489,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 237.19,
+    "tokens": 28977,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_05",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 231.73,
+    "tokens": 20052,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_05",
+    "mode": "timeout",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 100.81,
+    "tokens": 25783,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_06",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 295.0,
+    "tokens": 56020,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 142.41,
+    "tokens": 22692,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 313.67,
+    "tokens": 130785,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_07",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 129.88,
+    "tokens": 29576,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_07",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 111.17,
+    "tokens": 73578,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_07",
+    "mode": "timeout",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 296.31,
+    "tokens": 55631,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_08",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 119.81,
+    "tokens": 82031,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_08",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 91.75,
+    "tokens": 8980,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_08",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 238.31,
+    "tokens": 29344,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 179.88,
+    "tokens": 29169,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_09",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 155.61,
+    "tokens": 20185,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_09",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 184.16,
+    "tokens": 90148,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_10",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 87.66,
+    "tokens": 16835,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_10",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 96.08,
+    "tokens": 9266,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 333.16,
+    "tokens": 42353,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_11",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 121.8,
+    "tokens": 81512,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 131.73,
+    "tokens": 22747,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 215.72,
+    "tokens": 91368,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 217.77,
+    "tokens": 29008,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_12",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 116.61,
+    "tokens": 71352,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_12",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 287.33,
+    "tokens": 54305,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_13",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 96.72,
+    "tokens": 17013,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_13",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 147.88,
+    "tokens": 9291,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_04_13",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 355.69,
+    "tokens": 53709,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 127.88,
+    "tokens": 74427,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 115.94,
+    "tokens": 67628,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 184.77,
+    "tokens": 88262,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 113.36,
+    "tokens": 71978,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 147.83,
+    "tokens": 65341,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 131.3,
+    "tokens": 73141,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_03",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 179.14,
+    "tokens": 71962,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 117.84,
+    "tokens": 64475,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_03",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 161.92,
+    "tokens": 72597,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 166.05,
+    "tokens": 87299,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_04",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 278.8,
+    "tokens": 48821,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_04",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 166.34,
+    "tokens": 86233,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 111.19,
+    "tokens": 72542,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_05",
+    "mode": "complete",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 35.34,
+    "tokens": null,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_05",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 404.19,
+    "tokens": 157286,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_06",
+    "mode": "answer",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 78.19,
+    "tokens": 29664,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 126.58,
+    "tokens": 22356,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 137.75,
+    "tokens": 16635,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_07",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 229.78,
+    "tokens": 129852,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_07",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 101.25,
+    "tokens": 66454,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_07",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 174.11,
+    "tokens": 30578,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_08",
+    "mode": "answer",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 235.98,
+    "tokens": 52199,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_08",
+    "mode": "complete",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 67.95,
+    "tokens": 21488,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_08",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 175.17,
+    "tokens": 16609,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 130.27,
+    "tokens": 71656,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_09",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 127.25,
+    "tokens": 64005,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_09",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 237.56,
+    "tokens": 28248,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_10",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 132.81,
+    "tokens": 74346,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_10",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 100.47,
+    "tokens": 67308,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 172.03,
+    "tokens": 87319,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_11",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 135.48,
+    "tokens": 74855,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 121.16,
+    "tokens": 67390,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 199.24,
+    "tokens": 86607,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 96.14,
+    "tokens": 72207,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_12",
+    "mode": "complete",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 65.98,
+    "tokens": 20999,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_05_12",
+    "mode": "timeout",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 262.53,
+    "tokens": 42291,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 301.73,
+    "tokens": 153253,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 128.52,
+    "tokens": 75708,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 173.72,
+    "tokens": 94482,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 158.91,
+    "tokens": 80287,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 182.44,
+    "tokens": 72652,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 183.56,
+    "tokens": 93005,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_03",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 118.11,
+    "tokens": 79519,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 120.3,
+    "tokens": 72128,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_03",
+    "mode": "timeout",
+    "phase": "independent_score",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 138.84,
+    "tokens": 80577,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 117.97,
+    "tokens": 83348,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_04",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 137.47,
+    "tokens": 23451,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_04",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 185.56,
+    "tokens": 16925,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 107.78,
+    "tokens": 16904,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_05",
+    "mode": "complete",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 196.69,
+    "tokens": 32849,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_05",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 171.39,
+    "tokens": 92812,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_06",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 133.45,
+    "tokens": 16910,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 137.23,
+    "tokens": 22130,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 138.08,
+    "tokens": 80333,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_07",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 165.62,
+    "tokens": 96593,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_07",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 191.89,
+    "tokens": 22966,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_07",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 177.5,
+    "tokens": 96381,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_08",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 228.33,
+    "tokens": 42970,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_08",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 272.88,
+    "tokens": 22774,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_08",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 184.75,
+    "tokens": 104313,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 110.34,
+    "tokens": 79978,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_09",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 144.41,
+    "tokens": 21966,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_09",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 217.48,
+    "tokens": 29954,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_10",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 114.8,
+    "tokens": 16772,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_10",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 118.75,
+    "tokens": 75919,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 261.78,
+    "tokens": 44552,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_11",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 112.27,
+    "tokens": 83784,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 130.01,
+    "tokens": 21568,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 161.31,
+    "tokens": 94400,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 139.05,
+    "tokens": 91139,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_12",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 99.52,
+    "tokens": 9198,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_06_12",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 179.48,
+    "tokens": 30419,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 121.62,
+    "tokens": 74156,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 140.53,
+    "tokens": 77251,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 133.83,
+    "tokens": 74239,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 141.23,
+    "tokens": 71683,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 110.77,
+    "tokens": 64204,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 178.25,
+    "tokens": 85040,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_03",
+    "mode": "answer",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 231.42,
+    "tokens": 28874,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 124.86,
+    "tokens": 64650,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_03",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 289.8,
+    "tokens": 130397,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 269.08,
+    "tokens": 41070,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_04",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 206.99,
+    "tokens": 34668,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_04",
+    "mode": "timeout",
+    "phase": "plan",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 109.41,
+    "tokens": 29743,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 114.77,
+    "tokens": 72701,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_05",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 177.42,
+    "tokens": 75755,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_05",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 294.58,
+    "tokens": 54054,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_06",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 107.86,
+    "tokens": 72151,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 300.02,
+    "tokens": 34299,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 142.06,
+    "tokens": 71797,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_07",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 110.31,
+    "tokens": 16649,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_07",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 107.61,
+    "tokens": 67037,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_07",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 147.2,
+    "tokens": 73428,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_08",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 222.34,
+    "tokens": 43354,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_08",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 168.0,
+    "tokens": 21913,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_08",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 154.81,
+    "tokens": 28125,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 103.98,
+    "tokens": 71887,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_09",
+    "mode": "complete",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 212.95,
+    "tokens": 32794,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_09",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 166.06,
+    "tokens": 71964,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_10",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 172.56,
+    "tokens": 29532,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_10",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 99.31,
+    "tokens": 66743,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 169.2,
+    "tokens": 85566,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_11",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 158.75,
+    "tokens": 28993,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 184.12,
+    "tokens": 21468,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 182.62,
+    "tokens": 28521,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 148.72,
+    "tokens": 29671,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_12",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 309.47,
+    "tokens": 44230,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_07_12",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 129.55,
+    "tokens": 71070,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_01",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 110.67,
+    "tokens": 83600,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_01",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 107.34,
+    "tokens": 76060,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_01",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 177.17,
+    "tokens": 95909,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_02",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 138.92,
+    "tokens": 80276,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_02",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 111.31,
+    "tokens": 73324,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_02",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 251.42,
+    "tokens": 91253,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_03",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 109.53,
+    "tokens": 79130,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_03",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 107.55,
+    "tokens": 72189,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_03",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 189.2,
+    "tokens": 92800,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_04",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 142.5,
+    "tokens": 84738,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_04",
+    "mode": "complete",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 198.48,
+    "tokens": 44662,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_04",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 237.77,
+    "tokens": 29404,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_05",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 83.25,
+    "tokens": 16527,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_05",
+    "mode": "complete",
+    "phase": "build_or_agent_gate",
+    "passed": false,
+    "nominal_pass": false,
+    "seconds": 278.25,
+    "tokens": 46749,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_05",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 183.67,
+    "tokens": 92086,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_06",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 293.44,
+    "tokens": 28585,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_06",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 228.67,
+    "tokens": 34873,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_06",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 179.92,
+    "tokens": 91282,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_07",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 147.97,
+    "tokens": 29510,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_07",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 101.89,
+    "tokens": 75439,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_07",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 133.05,
+    "tokens": 16921,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_08",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 154.27,
+    "tokens": 84095,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_08",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 315.56,
+    "tokens": 46837,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_08",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 168.42,
+    "tokens": 16905,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_09",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 268.52,
+    "tokens": 29610,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_09",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 145.72,
+    "tokens": 84601,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_09",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 223.25,
+    "tokens": 28849,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_10",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 134.44,
+    "tokens": 28576,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_10",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 132.48,
+    "tokens": 20971,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_10",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 181.94,
+    "tokens": 93819,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_11",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 95.58,
+    "tokens": 17112,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_11",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 111.48,
+    "tokens": 75147,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_11",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 341.67,
+    "tokens": 44866,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_12",
+    "mode": "answer",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 180.25,
+    "tokens": 91896,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_12",
+    "mode": "complete",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": true,
+    "seconds": 102.67,
+    "tokens": 71866,
+    "network": false
+  },
+  {
+    "case": "fa_fixture_08_12",
+    "mode": "timeout",
+    "phase": "passed",
+    "passed": true,
+    "nominal_pass": false,
+    "seconds": 161.7,
+    "tokens": 30140,
+    "network": false
+  }
+]

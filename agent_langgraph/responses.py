@@ -1,7 +1,10 @@
 """Responses API planner with scoped drawing tools."""
 import base64
 import json
+from math import isfinite
 import os
+import time
+from email.utils import parsedate_to_datetime
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -20,7 +23,58 @@ def validate_assumptions(assumptions):
                 or item.get("basis") not in ("derived", "estimated", "assumed")
                 or any(not isinstance(item.get(key), str) or not item[key].strip()
                        for key in ("feature", "value", "reason", "source"))):
-            raise ValueError(f"assumption {index} requires feature, value, basis, reason and source")
+            raise ValueError(f"assumption {index} requires nonempty strings for feature, value, reason and source (e.g. value: '1 mm'), and basis must be derived, estimated or assumed")
+
+
+def check_dimensions(spec, evidence=None):
+    """Check explicit drawing targets against native model measurements."""
+    checks = []
+    targets = spec.get("dimensional_targets", {})
+    for key, expected in targets.items():
+        if key not in {"bounds_mm", "extents_mm"}:
+            raise ValueError(f"Unknown dimensional target: {key}")
+        rows = expected if key == "bounds_mm" else [expected]
+        count = 2 if key == "bounds_mm" else 1
+        if len(rows) != count or any(len(row) != 3 for row in rows):
+            raise ValueError(f"Invalid dimensional target shape: {key}")
+        actual = None if evidence is None else evidence.get(key)
+        measured = actual if key == "bounds_mm" else [actual]
+        for index, row in enumerate(rows):
+            for axis, value in enumerate(row):
+                if value is None:
+                    continue
+                tolerance = targets_tolerance(spec)
+                if type(value) not in (int, float) or not isfinite(value):
+                    raise ValueError(f"Invalid target value: {key}")
+                if evidence is None:
+                    continue
+                try:
+                    observed = float(measured[index][axis])
+                except (IndexError, TypeError, ValueError):
+                    observed = None
+                label = ("min " if index == 0 else "max ") if key == "bounds_mm" else ""
+                checks.append(dict(feature=f"{key} {label}{'XYZ'[axis]}",
+                                   expected_mm=value, actual_mm=observed, tolerance_mm=tolerance,
+                                   **{"pass": observed is not None and abs(observed - value) <= tolerance + 1e-7}))
+    return checks
+
+
+def targets_tolerance(spec):
+    tolerance = spec.get("dimensional_tolerance_mm")
+    if type(tolerance) not in (int, float) or not isfinite(tolerance) or tolerance < 0:
+        raise ValueError("dimensional_tolerance_mm must be a finite nonnegative number")
+    return tolerance
+
+
+def check_fixture(attempt, spec):
+    targets = spec.get("fixture_acceptance")
+    if targets is None:
+        return None
+    from scripts.pipeline.fixture_acceptance import score
+
+    native = json.loads((attempt / "native_result.json").read_text(encoding="utf8"))
+    return score(attempt / "model.zos", targets, "complete", None, None,
+                 object_id=native["model"]["final_object_id"])
 
 
 def validate_spec(spec_path, filename):
@@ -36,6 +90,8 @@ def validate_spec(spec_path, filename):
     if not spec["features"] or not spec["source_trace"]:
         raise ValueError("drawing features and source trace are required")
     validate_assumptions(spec.get("assumptions", []))
+    if spec.get("fixture_acceptance") is None:
+        check_dimensions(spec)
     candidates = spec["representation_candidates"]
     if not candidates or len({item["id"] for item in candidates}) != len(candidates):
         raise ValueError("candidate IDs must be present and unique")
@@ -69,20 +125,38 @@ class ResponsesPlanner:
     def build(self, workspace, filename, attempt):
         return call(workspace, filename, "build_model", attempt=attempt)
 
-    def verify(self, attempt, pdf, spec_path):
+    def verify(self, attempt, pdf, spec_path, *, user_prompt=""):
         workspace = attempt.parents[1]
         result = json.loads((attempt / "native_result.json").read_text(encoding="utf-8"))
         gates = {"openability_gate": result["model"].get("pass") is True,
                  "geometry_gate": False, "image_gate": False}
         evidence = call(workspace, pdf.name, "measure_model", attempt=attempt.name)
-        views = call(workspace, pdf.name, "render_model_views", attempt=attempt.name)
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        fixture = check_fixture(attempt, spec)
+        if fixture is not None:
+            gates["geometry_gate"] = all(item["pass"] for key, item in fixture["checks"].items()
+                                         if not key.startswith("view_"))
+            gates["image_gate"] = all(item["pass"] for key, item in fixture["checks"].items()
+                                      if key.startswith("view_"))
+            write_json(attempt / "verification.json", {
+                "gates": gates, "review": {"checks": [
+                    {"feature": key, **item} for key, item in fixture["checks"].items()
+                ]},
+            })
+            return gates
+        dimensional_checks = check_dimensions(spec, evidence)
+        if any(not check["pass"] for check in dimensional_checks):
+            write_json(attempt / "verification.json", {
+                "gates": gates, "review": {"checks": dimensional_checks},
+            })
+            return gates
+        views = call(workspace, pdf.name, "render_model_views", attempt=attempt.name)
         assumptions = spec.get("assumptions", [])
         variant = spec.get("selected_variant")
         content = [{"type": "input_text", "text":
                     skill("verify-zemax-model") + "\n" +
                     "Independently compare the actual reconstructed model views and measured geometry "
-                    "to the PDF. Register the drawing views to the model axes using a single "
+                    "to the PDF, user task specification, and clarification. Explicit user scope governs conflicts with drawing details. Register the drawing views to the model axes using a single "
                     "consistent rigid orientation. Report the view mapping and compare the "
                     "corresponding silhouettes and visible features. View filenames encode model "
                     "axes, so the drawing may label the same projection differently. "
@@ -105,6 +179,8 @@ class ResponsesPlanner:
                         + json.dumps({"assumptions": assumptions, "selected_variant": variant})})
         if getattr(self, "clarification_context", None):
             content.append({"type": "input_text", "text": self.clarification_context})
+        if user_prompt:
+            content.append({"type": "input_text", "text": "User task specification:\n" + user_prompt})
         content.extend(self.drawing_content(pdf, workspace))
         for name, png in views.items():
             content.append({"type": "input_text", "text": f"Model view: {name}"})
@@ -159,15 +235,26 @@ class ResponsesPlanner:
         if spec_path.is_file():
             content.append({"type": "input_text", "text": spec_path.read_text(encoding="utf-8")})
         contract = (
+            "For rectangular stock with lower-left-bottom origin, one blind seat from the top, "
+            "one through relief and circular through holes parallel to Z, provide fixture_acceptance "
+            "with envelope_xyz_mm=[X,Y,Z], dimensional_tolerance_mm, seat_depth_mm and geometry "
+            "with seat, relief, holes. Represent each shape as [rectangle,[xmin,ymin,xmax,ymax]] "
+            "or [circle,[x,y,diameter]]. Use the drawing, user clarification or recorded assumptions "
+            "for targets. Preserve this acceptance specification during repair. "
+            "When fixture_acceptance is present, omit dimensional_targets and dimensional_tolerance_mm at the top level. "
+            "For other parts, dimensional_targets is optional. If supplied, it must be a JSON object "
+            "with only the keys extents_mm and/or bounds_mm. Example: "
+            '{"dimensional_targets":{"extents_mm":[20,10,5],"bounds_mm":[[0,0,0],[20,10,5]]},"dimensional_tolerance_mm":0.1}. '
+            "Use null for any unknown component, and state the drawing basis or tolerance assumption in source_trace. "
             "Return one JSON object with source_pdf (exact PDF filename), units='mm', model_family, "
             "source_trace, features, validation, and representation_candidates. Each candidate has id and "
             "operations. Each operation has id, kind, optional position and rotation XYZ. Supported kinds: "
-            "box with full size XYZ, cylinder with radius and length, extrude with points [[x,y],...] "
+            "box with full size XYZ, centered in local XY and extending from local Z=0 to size Z, cylinder with radius and length, extrude with points [[x,y],...] "
             "and length and optional rear_scale_y or holes [[x,y,radius],...] for circular "
             "through holes parallel to the extrusion axis. For a constant-section part with "
             "full-length parallel holes, use one extrude operation with holes; use the drawing "
             "centers and half the specified diameter, with rear_scale_y omitted. "
-            "Use union or subtract with two prior parent IDs. "
+            "For a prismatic body with a straight rectangular through-window, subtract a constant-section box starting before the front face and ending beyond the back face along the through axis. Avoid taper and overlapping coplanar cutter end faces. Use union or subtract with two prior parent IDs. "
             "An array sets count and step XYZ and creates IDs id_0, id_1, etc. Lengths extend along "
             "local +Z before rotation. Declare a single model coordinate frame for the whole part. "
             "Expression order is A-B for subtract. Last object is the result. "
@@ -290,14 +377,14 @@ class ResponsesPlanner:
                     arguments = json.loads(item["arguments"])
                     tool = item["name"]
                     if drawing and tool == "inspect_drawing" and set(arguments) == {"page", "region"}:
-                        page = call(workspace, drawing.name, tool, **arguments)
+                        page = call(workspace, drawing.name, tool, caller="model", **arguments)
                         content.extend(self.drawing_page(page))
                     elif drawing and self.feature_tools and tool == "expand_stepped_bore":
-                        evidence = call(workspace, drawing.name, tool, **arguments)
+                        evidence = call(workspace, drawing.name, tool, caller="model", **arguments)
                         content.append({"type": "input_text", "text": tool + ": " + json.dumps(evidence)})
                     elif section_attempt and tool == "measure_section" and set(arguments) == {"axis", "coordinate"}:
                         evidence = call(section_attempt.parents[1], "unused.pdf", tool,
-                                        attempt=section_attempt.name, **arguments)
+                                        attempt=section_attempt.name, caller="model", **arguments)
                         png = evidence.pop("png", None)
                         content.append({"type": "input_text", "text": tool + ": " + json.dumps(evidence)})
                         if png:
@@ -324,8 +411,33 @@ class ResponsesPlanner:
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         timeout = float(os.getenv("ZEMAX_GATEWAY_TIMEOUT_SECONDS", "180"))
         try:
-            with opener.open(request, timeout=timeout) as response:
-                result = json.load(response)
+            for retry in range(3):
+                remaining = getattr(self, "deadline", float("inf")) - time.time()
+                if remaining <= 0:
+                    raise TimeoutError("time_budget_exhausted")
+                try:
+                    with opener.open(request, timeout=min(timeout, remaining)) as response:
+                        result = json.load(response)
+                    break
+                except urllib.error.HTTPError as exc:
+                    if exc.code != 429 or retry == 2:
+                        raise
+                    hint = exc.headers.get("Retry-After") if exc.headers else None
+                    delay = (5, 15)[retry]
+                    if hint:
+                        try:
+                            delay = max(0, int(hint))
+                        except ValueError:
+                            try:
+                                delay = max(0, parsedate_to_datetime(hint).timestamp() - time.time())
+                            except (ValueError, TypeError, OverflowError):
+                                pass
+                    if delay >= getattr(self, "deadline", float("inf")) - time.time():
+                        raise
+                    write_json(audit / f"{name}.retry-{retry + 1}.json",
+                               {"status": 429, "delay_seconds": delay})
+                    exc.close()
+                    time.sleep(delay)
         except urllib.error.HTTPError as exc:
             model = body["model"]
             if exc.code == 400:

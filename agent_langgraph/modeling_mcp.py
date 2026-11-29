@@ -3,6 +3,8 @@ import asyncio
 import base64
 import json
 import math
+import os
+import time
 import re
 import subprocess
 import sys
@@ -174,8 +176,20 @@ async def _call(workspace, filename, tool, arguments):
     return json.loads(result.content[0].text)
 
 
-def call(workspace, filename, tool, **arguments):
-    return asyncio.run(_call(workspace, filename, tool, arguments))
+def call(workspace, filename, tool, *, caller="workflow", **arguments):
+    started = time.monotonic()
+    success = False
+    try:
+        result = asyncio.run(_call(workspace, filename, tool, arguments))
+        success = True
+        return result
+    finally:
+        audit = os.getenv("ZEMAX_BENCHMARK_MCP_LOG")
+        if audit:
+            event = dict(tool=tool, caller=caller, success=success,
+                         seconds=round(time.monotonic()-started, 3))
+            with Path(audit).open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(event) + "\n")
 
 
 if __name__ == "__main__":

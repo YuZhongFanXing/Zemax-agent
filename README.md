@@ -70,6 +70,10 @@ $env:ZEMAX_GATEWAY_KEY = Read-Host 'API key' -MaskInput
 
 [LangGraph 状态图实现](agent_langgraph/graph.py)
 
+## 实验结果
+
+100 道合成光纤对准夹具图纸共完成 300 次端到端评测。完整图纸、有答复、超时三组分别合格交付 89、93、93 件。超时组按原图公差通过 9 件。另有 24 次首版 JSON 对照。评测口径、版本来源和逐题结果见 [实验报告](docs/EXPERIMENT_RESULTS.md)。
+
 ## 批量评测
 
 ~~~powershell

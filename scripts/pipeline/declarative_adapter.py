@@ -78,22 +78,23 @@ def build(system, api, request):
             nce.InsertNewObjectAt(index)
         row = nce.GetObjectAt(index)
         kind = item["kind"]
-        names = {"box":"RectangularVolume","cylinder":"CylinderVolume","extrude":"Extruded",
+        names = {"box":"Extruded","cylinder":"CylinderVolume","extrude":"Extruded",
                  "union":"BooleanNative","subtract":"BooleanNative"}
         params = {}
-        if kind == "extrude":
+        if kind in ("box", "extrude"):
             filename = f"lg_{uuid.uuid4().hex}.uda"
-            path = write_contour_uda(user_aperture_dir() / filename, item["points"],
-                                     item.get("holes", []))
+            if kind == "box":
+                x, y, length = item["size"]
+                points = [[-x/2, -y/2], [x/2, -y/2], [x/2, y/2], [-x/2, y/2]]
+            else:
+                points, length = item["points"], item["length"]
+            path = write_contour_uda(user_aperture_dir() / filename, points, item.get("holes", []))
             aperture_files.append(path.name)
-            configure_extruded(row, api, filename, item["length"], rear_scale_y=item.get("rear_scale_y",1))
+            configure_extruded(row, api, filename, length, rear_scale_y=item.get("rear_scale_y", 1))
         else:
             if not row.ChangeType(row.GetObjectTypeSettings(getattr(types,names[kind]))):
                 raise RuntimeError(f"object type change failed: {names[kind]}")
-            if kind == "box":
-                x,y,z = item["size"]
-                params.update(Par1=x/2, Par2=y/2, Par3=z)
-            elif kind == "cylinder":
+            if kind == "cylinder":
                 # CylinderVolume uses independent front and back radii.
                 params.update(Par1=item["radius"], Par2=item["length"], Par3=item["radius"])
             else:
