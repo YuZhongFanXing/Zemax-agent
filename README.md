@@ -68,6 +68,45 @@ $env:ZEMAX_GATEWAY_KEY = Read-Host 'API key' -MaskInput
 4. **审核和返修（`visual_gate` → `inspect_gates`）**。GPT 审核图纸与模型证据。例如检查外形是否为 12 × 5 × 6 mm，并在侧视或截面中检查两级高度和台阶位置。若右段被误做成 5 mm 高，验收失败后 LangGraph 将反馈交给 `repair`，在预算内尝试下一候选或修订方案并重新构建。
 5. **交付（`finalize`）**。通过后在 `final/` 提供可打开的 `model.zos`、依赖轮廓、几何证据、视图和验收报告。尝试用尽后保留日志和失败原因，运行以非零退出码结束。
 
+### LangGraph 任务编排（纯文本流程图）
+
+```text
+PDF + 建模要求
+  │
+  ▼
+START
+  │
+  ▼
+preflight ── 预检失败 ───────────────────────────────► END（失败）
+  │ 预检通过
+  ▼
+prepare_inputs ── 方案校验失败且重试用尽 ────────────► END（失败）
+  │  GPT 读图 → 尺寸不足时追问
+  │             ├─ 收到答复 → 使用确认的尺寸
+  │             └─ 等待超时 → 推断并记录假设
+  │  输出并校验 geometry_spec.json
+  ▼
+select_strategy ◄──────────────────────────────┐
+  │  选择建模候选                              │
+  ▼                                            │
+prepare_request                                │
+  │  为本次构建生成请求                        │
+  ▼                                            │
+execute_pipeline                               │
+  │  通用脚本调用 ZOS-API，构建、保存并重开 .zos │
+  ├─ 构建成功 → visual_gate ──┐                 │
+  └─ 执行失败 ────────────────┤                 │
+                              ▼                 │
+                         inspect_gates          │
+                              ├─ 通过 → finalize → END（交付）
+                              ├─ 失败且可返修 → repair
+                              │                   ├─ 继续 ─┘
+                              │                   └─ 预算用尽或返修失败 → END（失败）
+                              └─ 终止条件 → END（失败）
+```
+
+图中展示的是 Responses API 的声明式建模路径。追问发生在 `prepare_inputs` 内，启用追问回调时由 GPT 决定是否提出问题。`visual_gate` 标记待审核状态，`inspect_gates` 调用验收逻辑检查几何和视图，并把通过、返修或终止的结果交给 LangGraph 路由。返修会尝试下一候选，或根据验收证据修订方案后重新构建。
+
 [LangGraph 状态图实现](agent_langgraph/graph.py)
 
 ## 实验结果
