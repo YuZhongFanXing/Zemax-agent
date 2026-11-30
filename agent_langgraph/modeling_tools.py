@@ -1,5 +1,4 @@
-"""Run-bound MCP tools for drawing inspection and native modeling."""
-import asyncio
+"""Run-bound local tools for drawing inspection and native modeling."""
 import base64
 import json
 import math
@@ -19,12 +18,8 @@ from .pipeline import PIPELINE, digest, read_json, run_script, write_json
 MODEL_VIEWS = ("axonometric", "back", "bottom", "end_section", "front", "side", "top")
 
 
-def create_server(workspace, filename):
+def local_tools(workspace, filename):
     import fitz
-    from mcp.server.fastmcp import FastMCP
-
-    server = FastMCP("zemax-modeling")
-    server.tool()(expand_stepped_bore)
     drawing = (workspace / "input" / filename).resolve()
     if drawing.parent != (workspace / "input").resolve():
         raise ValueError("invalid staged drawing")
@@ -37,7 +32,6 @@ def create_server(workspace, filename):
             raise ValueError("attempt does not belong to this run")
         return path
 
-    @server.tool()
     def inspect_drawing(page: int = 0, region: list[float] | None = None) -> dict:
         """Read a page or zoom into a normalized [left, top, right, bottom] rectangle."""
         if drawing.suffix.lower() in {".txt", ".md"}:
@@ -67,7 +61,6 @@ def create_server(workspace, filename):
             return {"page": page, "text": source.get_text(clip=clip),
                     "png": base64.b64encode(image).decode("ascii")}
 
-    @server.tool()
     def object_conventions() -> dict:
         """Describe the fixed adapter's operation fields and coordinate conventions."""
         return {
@@ -81,7 +74,6 @@ def create_server(workspace, filename):
             "repeat": "count and step are top-level operation fields; repeated IDs end in _0, _1, etc.",
         }
 
-    @server.tool()
     def validate_plan() -> dict:
         """Validate this run's declarative geometry plan."""
         from .responses import validate_spec
@@ -89,14 +81,12 @@ def create_server(workspace, filename):
         validate_spec(workspace / "geometry_spec.json", filename)
         return {"valid": True}
 
-    @server.tool()
     def build_model(attempt: str) -> dict:
         """Build, save and read back a native model using the fixed adapter."""
         path = attempt_dir(attempt)
         run_script(PIPELINE / "zos_runner.py", path / "request.json", path / "agent.log")
         return read_json(path / "native_result.json")
 
-    @server.tool()
     def measure_model(attempt: str) -> dict:
         """Extract geometry evidence and generate views in one pass from the reopened model."""
         path = attempt_dir(attempt)
@@ -140,9 +130,10 @@ def create_server(workspace, filename):
             })
         return read_json(path / "native_geometry_evidence.json")
 
-    @server.tool()
     def measure_section(attempt: str, axis: Literal["X", "Y", "Z"], coordinate: float) -> dict:
         """Measure a section normal to the given axis at a model coordinate in mm."""
+        if axis not in ("X", "Y", "Z"):
+            raise ValueError("Section axis must be X, Y or Z")
         if not math.isfinite(coordinate):
             raise ValueError("Non-finite section coordinate")
         path = attempt_dir(attempt)
@@ -165,7 +156,6 @@ def create_server(workspace, filename):
             evidence["png"] = base64.b64encode(image.read_bytes()).decode("ascii")
         return evidence
 
-    @server.tool()
     def render_model_views(attempt: str) -> dict:
         """Return views generated from the same geometry used by measure_model."""
         path = attempt_dir(attempt)
@@ -180,39 +170,37 @@ def create_server(workspace, filename):
             images[name] = base64.b64encode(file.read_bytes()).decode("ascii")
         return images
 
-    return server
-
-
-async def _call(workspace, filename, tool, arguments):
-    from mcp.shared.memory import create_connected_server_and_client_session
-
-    server = create_server(workspace.resolve(), filename)
-    async with create_connected_server_and_client_session(server) as session:
-        if tool is None:
-            return [entry.name for entry in (await session.list_tools()).tools]
-        result = await session.call_tool(tool, arguments)
-    if result.isError:
-        raise ValueError(f"{tool}: {result.content[0].text}")
-    if result.structuredContent is not None:
-        return result.structuredContent
-    return json.loads(result.content[0].text)
+    return {
+        "inspect_drawing": inspect_drawing,
+        "object_conventions": object_conventions,
+        "expand_stepped_bore": expand_stepped_bore,
+        "validate_plan": validate_plan,
+        "build_model": build_model,
+        "measure_model": measure_model,
+        "measure_section": measure_section,
+        "render_model_views": render_model_views,
+    }
 
 
 def call(workspace, filename, tool, *, caller="workflow", **arguments):
     started = time.monotonic()
     success = False
     try:
-        result = asyncio.run(_call(workspace, filename, tool, arguments))
+        tools = local_tools(workspace.resolve(), filename)
+        if tool is None:
+            result = list(tools)
+        elif tool in tools:
+            result = tools[tool](**arguments)
+        else:
+            raise ValueError("Unknown modeling tool")
         success = True
         return result
+    except Exception as exc:
+        raise ValueError(f"{tool}: {exc}") from exc
     finally:
-        audit = os.getenv("ZEMAX_BENCHMARK_MCP_LOG")
+        audit = os.getenv("ZEMAX_BENCHMARK_TOOL_LOG") or os.getenv("ZEMAX_BENCHMARK_MCP_LOG")
         if audit:
             event = dict(tool=tool, caller=caller, success=success,
                          seconds=round(time.monotonic()-started, 3))
             with Path(audit).open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(event) + "\n")
-
-
-if __name__ == "__main__":
-    create_server(Path(sys.argv[1]).resolve(), sys.argv[2]).run(transport="stdio")

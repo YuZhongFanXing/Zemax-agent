@@ -1,6 +1,6 @@
 # PDF to Zemax modeling agent
 
-该项目从机械工程 PDF 生成可在 Ansys Zemax OpticStudio 中打开的非序列模型。LangGraph 编排读图、构建、验收和返修。模型通过 Responses API 生成声明式几何方案，并审核从重开的模型取得的证据。MCP 提供局部图纸读取、规格校验、建模、测量和出图。通用适配器通过 ZOSAPI 执行实际建模操作。
+该项目从机械工程 PDF 生成可在 Ansys Zemax OpticStudio 中打开的非序列模型。LangGraph 编排读图、构建、验收和返修。模型通过 Responses API 生成声明式几何方案，并审核从重开的模型取得的证据。模型可按需调用本地 Python 工具，放大图纸、查询参数约定、生成台阶孔操作或测量模型截面。LangGraph 调用本地函数完成规格校验、构建和取证。通用适配器通过 ZOSAPI 执行实际建模操作。
 
 ## 建模成果
 
@@ -62,7 +62,7 @@ $env:ZEMAX_GATEWAY_KEY = Read-Host 'API key' -MaskInput
 
 上面的命令生成 `step_block.pdf` 并启动一次 LangGraph 运行。图纸给出总长 12 mm、左段长 7 mm 且高 5 mm、右段长 5 mm 且高 3 mm，以及 6 mm 的拉伸深度。
 
-1. **预检与读图（`preflight` → `prepare_inputs`）**。Agent 检查运行环境，将当前 PDF 放入任务工作区，读取文本和页面图像。GPT 可以经由 MCP 查看局部标注，将外形、尺寸和假设写入声明式几何方案。
+1. **预检与读图（`preflight` → `prepare_inputs`）**。Agent 检查运行环境，将当前 PDF 放入任务工作区，读取文本和页面图像。GPT 可以调用本地工具查看局部标注，将外形、尺寸和假设写入声明式几何方案。
 2. **定方案（`select_strategy` → `prepare_request`）**。GPT 给出建模候选。以台阶块为例，可用六个顶点定义台阶截面，再沿深度方向拉伸 6 mm。LangGraph 将候选方案和本次构建请求传给固定脚本。
 3. **构建和取证（`execute_pipeline`）**。通用适配器调用 ZOSAPI 创建非序列对象，保存 `.zos`，关闭后通过新实例重开，从重开的模型读取参数并采集尺寸、截面和视图。几何和视图是必查项，STEP/STL 导出按需执行。
 4. **审核和返修（`visual_gate` → `inspect_gates`）**。GPT 审核图纸与模型证据。例如检查外形是否为 12 × 5 × 6 mm，并在侧视或截面中检查两级高度和台阶位置。若右段被误做成 5 mm 高，验收失败后 LangGraph 将反馈交给 `repair`，在预算内尝试下一候选或修订方案并重新构建。
@@ -130,7 +130,7 @@ execute_pipeline                               │
 
 ## 工作流与故障定位
 
-1. GPT 读取 PDF 文本和页面图像，并可通过 MCP 放大当前页局部。方案支持盒体、圆柱、轮廓拉伸、圆孔和布尔组合。
+1. GPT 读取 PDF 文本和页面图像，并可调用本地工具放大当前页局部。方案支持盒体、圆柱、轮廓拉伸、圆孔和布尔组合。
 2. LangGraph 校验方案后调用固定适配器，构建并保存 .zos，随后用新实例重开并回读。
 3. 几何和视图从模型取证。如果原生显示网格不能提供有效体积，流程可用同一模型导出的经哈希校验的 STL。STEP/STL 导出可选。
 4. GPT 审核图纸与证据。若未通过，LangGraph 按预算尝试下一候选或把失败反馈交给模型修订。含估算的通过结果在验收报告中标记为 approximate。

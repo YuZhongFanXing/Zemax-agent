@@ -1,5 +1,4 @@
 langgraph==1.2.9
-mcp==1.30.0
 PyMuPDF==1.27.2.3
 pythonnet==3.2.1
 matplotlib==3.10.7

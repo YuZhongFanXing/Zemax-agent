@@ -9,7 +9,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from .modeling_mcp import MODEL_VIEWS, call
+from .modeling_tools import MODEL_VIEWS, call
 from .pipeline import PIPELINE, write_json
 
 ADAPTER = PIPELINE / "declarative_adapter.py"
