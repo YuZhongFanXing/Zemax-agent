@@ -68,6 +68,20 @@ def create_server(workspace, filename):
                     "png": base64.b64encode(image).decode("ascii")}
 
     @server.tool()
+    def object_conventions() -> dict:
+        """Describe the fixed adapter's operation fields and coordinate conventions."""
+        return {
+            "units": "millimeters; rotations in degrees",
+            "position": "Primitive origin is on the starting face. Unrotated extrusion runs along +Z.",
+            "box": "size=[X,Y,Z]; position centers the XY contour on its starting face.",
+            "cylinder": "radius (half diameter), length; position is the center of the starting face.",
+            "extrude": "points are local XY vertices; length is axial; holes are [x,y,radius].",
+            "subtract": "parents=[prior solid ID, prior cutter ID]; result is solid minus cutter.",
+            "union": "parents=[first prior solid ID, second prior solid ID].",
+            "repeat": "count and step are top-level operation fields; repeated IDs end in _0, _1, etc.",
+        }
+
+    @server.tool()
     def validate_plan() -> dict:
         """Validate this run's declarative geometry plan."""
         from .responses import validate_spec

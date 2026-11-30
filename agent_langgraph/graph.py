@@ -416,10 +416,17 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
                 previous_spec = read_json(Path(state["spec_path"]))
                 if state.get("user_prompt"):
                     prompt += "\nUser modeling instructions:\n" + state["user_prompt"]
+                options = {}
+                if (isinstance(planner, ResponsesPlanner) and planner.feature_tools
+                        and verification.is_file() and log.with_name("model.zos").is_file()):
+                    options["section_attempt"] = verification.parent
+                    prompt += ("\nIf the failure concerns local geometry, call measure_section at the "
+                               "axis and coordinate relevant to that failed feature before revising. "
+                               "Use the observed section to identify and update the affected operations.")
                 for correction in range(2):
                     planner.invoke(prompt, Path(state["workspace"]),
                                    f"llm_repair_{state['attempt']:02d}_{correction + 1}",
-                                   Path(state["staged_pdf"]))
+                                   Path(state["staged_pdf"]), **options)
                     try:
                         planner.validate(Path(state["spec_path"]), Path(state["staged_pdf"]).name)
                         revised = read_json(Path(state["spec_path"]))

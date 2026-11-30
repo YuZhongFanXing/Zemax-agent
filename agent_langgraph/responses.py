@@ -228,7 +228,7 @@ class ResponsesPlanner:
             content.append(self.image_content(base64.b64decode(drawing["png"])))
         return content
 
-    def invoke(self, prompt, workspace, name, pdf=None, images=()):
+    def invoke(self, prompt, workspace, name, pdf=None, images=(), *, section_attempt=None):
         content = [{"type": "input_text", "text": prompt}]
         content.extend(self.drawing_content(pdf, workspace))
         if getattr(self, "clarification_context", None):
@@ -284,7 +284,7 @@ class ResponsesPlanner:
             payload.append({"type": "input_text", "text":
                 'Before estimating a missing dimension critical to geometry, return {"question":"your specific question"}. '
                 'If sufficient dimensions exist, return the plan directly.'})
-        result = self.request(payload, workspace, name, drawing=pdf)
+        result = self.request(payload, workspace, name, drawing=pdf, section_attempt=section_attempt)
         if can_ask and result.get("question") and "assumptions" not in result:
             question = str(result["question"])[:2000]
             answer = self.clarify(question)
@@ -328,7 +328,7 @@ class ResponsesPlanner:
         if drawing and Path(drawing).suffix.lower() not in {".txt", ".md"}:
             body["tools"] = [{
                 "type": "function", "name": "inspect_drawing",
-                "description": "Zoom into a region of the current drawing page.",
+                "description": "Zoom into a region of the current drawing page. Coordinates are fractions from 0 to 1, never pixels.",
                 "parameters": {"type": "object", "properties": {
                     "page": {"type": "integer", "minimum": 1},
                     "region": {"type": "array", "items": {"type": "number"},
@@ -336,13 +336,18 @@ class ResponsesPlanner:
                     "required": ["page", "region"], "additionalProperties": False},
             }]
         if drawing and self.feature_tools:
+            body.setdefault("tools", []).append({
+                "type": "function", "name": "object_conventions",
+                "description": "Check supported operation fields and axis/position conventions before drafting geometry.",
+                "parameters": {"type": "object", "properties": {}},
+            })
             body["input"][0]["content"] = [*body["input"][0]["content"], {
                 "type": "input_text", "text":
                 "If the available drawing information defines a stepped bore, call expand_stepped_bore "
                 "before submitting the plan and use the returned operations. If you also need a zoom, "
                 "call both tools together when the bore dimensions are already known.",
             }]
-            body["tools"][0]["description"] += " Region coordinates are fractions from 0 to 1, never pixels."
+
             body["tools"].append({
                 "type": "function", "name": "expand_stepped_bore",
                 "description": "Use for stepped bores. Append the returned operations verbatim after the target solid.",
@@ -357,13 +362,13 @@ class ResponsesPlanner:
                     "required": ["target", "result_id", "entrance", "direction", "segments"]},
             })
         if section_attempt:
-            body["tools"] = [{
+            body.setdefault("tools", []).append({
                 "type": "function", "name": "measure_section",
                 "description": "Cut the reopened model perpendicular to an axis at the given coordinate in mm.",
                 "parameters": {"type": "object", "properties": {
                     "axis": {"enum": ["X", "Y", "Z"]}, "coordinate": {"type": "number"}},
                     "required": ["axis", "coordinate"]},
-            }]
+            })
         rounds = 3 if self.feature_tools else 2
         for index in range(rounds):
             suffix = f"_tool_{index}" if index else ""
@@ -374,14 +379,16 @@ class ResponsesPlanner:
             if not (drawing or section_attempt) or index == rounds - 1:
                 raise ValueError("modeling tool call budget exhausted")
             content = []
-            for item in calls[:2 if section_attempt else 4]:
+            if section_attempt:
+                calls.sort(key=lambda item: item["name"] != "measure_section")
+            for item in calls[:4 if drawing else 2]:
                 try:
                     arguments = json.loads(item["arguments"])
                     tool = item["name"]
                     if drawing and tool == "inspect_drawing" and set(arguments) == {"page", "region"}:
                         page = call(workspace, drawing.name, tool, caller="model", **arguments)
                         content.extend(self.drawing_page(page))
-                    elif drawing and self.feature_tools and tool == "expand_stepped_bore":
+                    elif drawing and self.feature_tools and tool in {"object_conventions", "expand_stepped_bore"}:
                         evidence = call(workspace, drawing.name, tool, caller="model", **arguments)
                         content.append({"type": "input_text", "text": tool + ": " + json.dumps(evidence)})
                     elif section_attempt and tool == "measure_section" and set(arguments) == {"axis", "coordinate"}:

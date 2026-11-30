@@ -1,0 +1,185 @@
+[
+  {
+    "case": "fa_fixture_02_10",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_03_07",
+    "mode": "answer",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_01_13",
+    "mode": "complete",
+    "passed": false,
+    "phase": "build_or_agent_gate",
+    "error": "Preserve fixture_acceptance during repair",
+    "model_tool_requests": {
+      "object_conventions": 5
+    }
+  },
+  {
+    "case": "fa_fixture_05_06",
+    "mode": "answer",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_01_08",
+    "mode": "answer",
+    "passed": false,
+    "phase": "build_or_agent_gate",
+    "error": "Preserve fixture_acceptance during repair",
+    "model_tool_requests": {
+      "object_conventions": 3
+    }
+  },
+  {
+    "case": "fa_fixture_03_10",
+    "mode": "answer",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_05_12",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_03_08",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_06_05",
+    "mode": "complete",
+    "passed": false,
+    "phase": "build_or_agent_gate",
+    "error": "Preserve fixture_acceptance during repair",
+    "model_tool_requests": {
+      "object_conventions": 3
+    }
+  },
+  {
+    "case": "fa_fixture_07_03",
+    "mode": "answer",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_05_08",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_05_08",
+    "mode": "answer",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_05_05",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 2,
+      "measure_section": 1
+    }
+  },
+  {
+    "case": "fa_fixture_07_09",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_08_04",
+    "mode": "complete",
+    "passed": false,
+    "phase": "build_or_agent_gate",
+    "error": "Preserve fixture_acceptance during repair",
+    "model_tool_requests": {
+      "object_conventions": 4,
+      "inspect_drawing": 1
+    }
+  },
+  {
+    "case": "fa_fixture_08_05",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 1
+    }
+  },
+  {
+    "case": "fa_fixture_02_11",
+    "mode": "answer",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 2,
+      "measure_section": 1
+    }
+  },
+  {
+    "case": "fa_fixture_01_07",
+    "mode": "complete",
+    "passed": true,
+    "phase": "passed",
+    "error": "",
+    "model_tool_requests": {
+      "object_conventions": 2
+    }
+  }
+]
