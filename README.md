@@ -145,4 +145,4 @@ After installing the same dependencies, run:
 python -m agent_langgraph.web
 ```
 
-Open http://127.0.0.1:8765 to upload a PDF, enter your modeling instructions, and configure the provider URL, API key, and model. The interface displays clarification questions and links to the verified model and preview when a job passes. The stepped-bore and section-measurement tools are available on the Responses API route.
+Open http://127.0.0.1:8765 to upload a PDF, SVG, PNG, JPEG, or UTF-8 TXT/Markdown file, or submit modeling instructions without an attachment. Configure the provider URL, API key, and model. The interface displays clarification questions and links to the verified model and preview when a job passes. The stepped-bore and section-measurement tools are available on the Responses API route.

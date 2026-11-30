@@ -156,7 +156,7 @@ class ResponsesPlanner:
         content = [{"type": "input_text", "text":
                     skill("verify-zemax-model") + "\n" +
                     "Independently compare the actual reconstructed model views and measured geometry "
-                    "to the PDF, user task specification, and clarification. Explicit user scope governs conflicts with drawing details. Register the drawing views to the model axes using a single "
+                    "to the source drawing or description, user task specification, and clarification. Explicit user scope governs conflicts with drawing details. Register the drawing views to the model axes using a single "
                     "consistent rigid orientation. Report the view mapping and compare the "
                     "corresponding silhouettes and visible features. View filenames encode model "
                     "axes, so the drawing may label the same projection differently. "
@@ -223,8 +223,10 @@ class ResponsesPlanner:
         return content
 
     def drawing_page(self, drawing):
-        return [{"type": "input_text", "text": f"Page {drawing['page']}\n{drawing['text']}"},
-                self.image_content(base64.b64decode(drawing["png"]))]
+        content = [{"type": "input_text", "text": f"Page {drawing['page']}\n{drawing['text']}"}]
+        if "png" in drawing:
+            content.append(self.image_content(base64.b64decode(drawing["png"])))
+        return content
 
     def invoke(self, prompt, workspace, name, pdf=None, images=()):
         content = [{"type": "input_text", "text": prompt}]
@@ -246,7 +248,7 @@ class ResponsesPlanner:
             "with only the keys extents_mm and/or bounds_mm. Example: "
             '{"dimensional_targets":{"extents_mm":[20,10,5],"bounds_mm":[[0,0,0],[20,10,5]]},"dimensional_tolerance_mm":0.1}. '
             "Use null for any unknown component, and state the drawing basis or tolerance assumption in source_trace. "
-            "Return one JSON object with source_pdf (exact PDF filename), units='mm', model_family, "
+            "Return one JSON object with source_pdf (exact input filename), units='mm', model_family, "
             "source_trace, features, validation, and representation_candidates. Each candidate has id and "
             "operations. Each operation has id, kind, optional position and rotation XYZ. Supported kinds: "
             "box with full size XYZ, centered in local XY and extending from local Z=0 to size Z, cylinder with radius and length, extrude with points [[x,y],...] "
@@ -265,10 +267,10 @@ class ResponsesPlanner:
             "estimation from a calibrated view, then a plausible assumption consistent with "
             "the drawing. Use the recorded value in the geometry and proceed autonomously. "
             "Using the nominal of a specified tolerance is a drawing-supported choice. "
-            "When the PDF gives alternatives and no variant was requested, choose one named "
+            "When the drawing gives alternatives and no variant was requested, choose one named "
             "variant, report it in selected_variant, and apply its dimensions consistently. "
             "Return JSON data only. The fixed adapter performs all API operations. "
-            f"The PDF filename is {Path(pdf).name}."
+            f"The input filename is {Path(pdf).name}."
         )
         instructions = "\n".join(skill(item) for item in
                                  ("read-engineering-drawing", "plan-zemax-geometry"))
@@ -306,7 +308,7 @@ class ResponsesPlanner:
                 item["type"] == "input_text" and item["text"].startswith("Page ")
                 and item["text"].partition("\n")[2].strip() for item in content
             ):
-                raise ValueError("PDF 没有可提取的文本，请使用支持视觉的模型")
+                raise ValueError("输入没有可提取的文本，请使用支持视觉的模型")
             parts = [
                 {"type": "text", "text": item["text"]} if item["type"] == "input_text"
                 else {"type": "image_url", "image_url": {"url": item["image_url"]}}
@@ -323,7 +325,7 @@ class ResponsesPlanner:
             return json.loads(result["choices"][0]["message"]["content"])
         body = {"model": self.model or os.getenv("ZEMAX_GATEWAY_MODEL", "gpt-6-sol"),
                 "input": [{"role": "user", "content": content}]}
-        if drawing:
+        if drawing and Path(drawing).suffix.lower() not in {".txt", ".md"}:
             body["tools"] = [{
                 "type": "function", "name": "inspect_drawing",
                 "description": "Zoom into a region of the current drawing page.",

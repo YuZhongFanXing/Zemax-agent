@@ -25,9 +25,9 @@ def create_server(workspace, filename):
 
     server = FastMCP("zemax-modeling")
     server.tool()(expand_stepped_bore)
-    pdf = (workspace / "input" / filename).resolve()
-    if pdf.parent != (workspace / "input").resolve():
-        raise ValueError("invalid staged PDF")
+    drawing = (workspace / "input" / filename).resolve()
+    if drawing.parent != (workspace / "input").resolve():
+        raise ValueError("invalid staged drawing")
 
     def attempt_dir(attempt):
         if not re.fullmatch(r"attempt_[0-9]{2,}", attempt):
@@ -40,7 +40,13 @@ def create_server(workspace, filename):
     @server.tool()
     def inspect_drawing(page: int = 0, region: list[float] | None = None) -> dict:
         """Read a page or zoom into a normalized [left, top, right, bottom] rectangle."""
-        with fitz.open(pdf) as document:
+        if drawing.suffix.lower() in {".txt", ".md"}:
+            if page == 0 and region is None:
+                return {"page_count": 1}
+            if page != 1 or region is not None:
+                raise ValueError("text drawings only support reading the full page")
+            return {"page": 1, "text": drawing.read_text(encoding="utf-8-sig")}
+        with fitz.open(drawing) as document:
             if page == 0 and region is None:
                 return {"page_count": len(document)}
             if not 1 <= page <= len(document):
@@ -55,6 +61,8 @@ def create_server(workspace, filename):
                 clip = fitz.Rect(clip.x0 + l * clip.width, clip.y0 + t * clip.height,
                                  clip.x0 + r * clip.width, clip.y0 + b * clip.height)
             dpi = 130 if region is None else min(400, max(130, int(140000 / max(clip.width, clip.height))))
+            if not document.is_pdf:
+                dpi = min(dpi, max(1, int(144000 / max(clip.width, clip.height))))
             image = source.get_pixmap(dpi=dpi, clip=clip).tobytes("png")
             return {"page": page, "text": source.get_text(clip=clip),
                     "png": base64.b64encode(image).decode("ascii")}

@@ -10,12 +10,29 @@ from threading import Lock
 from time import time
 from urllib.parse import urlsplit
 
+import fitz
 from flask import Flask, abort, jsonify, render_template, request, send_from_directory
-from werkzeug.utils import secure_filename
 
 from .graph import build_graph
 from .pipeline import read_json, write_json
 from .responses import ResponsesPlanner
+
+
+DRAWING_FORMATS = {".pdf", ".svg", ".png", ".jpg", ".jpeg", ".txt", ".md"}
+
+
+def validate_drawing(data, suffix):
+    if suffix in {".txt", ".md"}:
+        content = data.decode("utf-8-sig")
+        if not content.strip() or "\x00" in content:
+            raise ValueError("请输入有效的 UTF-8 文本")
+        return
+    with fitz.open(stream=data, filetype=suffix[1:]) as document:
+        if document.needs_pass or not document.page_count:
+            raise ValueError("图纸没有可读取的页面")
+        if suffix == ".pdf" and not document.is_pdf:
+            raise ValueError("文件内容不是 PDF")
+        document.load_page(0)
 
 
 def create_app(root):
@@ -85,10 +102,10 @@ def create_app(root):
 
     @app.post("/api/agent/chat")
     def submit():
-        pdf = request.files.get("pdf")
+        upload = request.files.get("drawing") or request.files.get("pdf")
         prompt = request.form.get("prompt", "").strip()
-        if not prompt or len(prompt) > 8000:
-            abort(400, "请输入 1 至 8000 字的建模要求")
+        if len(prompt) > 8000:
+            abort(400, "建模要求最多 8000 字")
         url = request.form.get("url", "").strip() or os.getenv("ZEMAX_GATEWAY_URL", "")
         key = request.form.get("key", "").strip()
         model = request.form.get("model", "").strip() or os.getenv("ZEMAX_GATEWAY_MODEL", "gpt-6-sol")
@@ -117,13 +134,16 @@ def create_app(root):
         previous = request.form.get("previous")
         source = None
         messages = []
-        if pdf and pdf.filename:
-            if not pdf.filename.lower().endswith(".pdf") or pdf.stream.read(5) != b"%PDF-":
-                abort(400, "请选择有效的 PDF 文件")
-            pdf.stream.seek(0)
-            filename = secure_filename(pdf.filename)
-            if not filename.lower().endswith(".pdf"):
-                filename = "drawing.pdf"
+        if upload and upload.filename:
+            suffix = Path(upload.filename).suffix.lower()
+            if suffix not in DRAWING_FORMATS:
+                abort(400, "支持 PDF、SVG、PNG、JPG、TXT 和 Markdown")
+            try:
+                data = upload.read()
+                validate_drawing(data, suffix)
+            except (RuntimeError, ValueError, fitz.FileDataError, fitz.mupdf.FzErrorBase):
+                abort(400, "无法读取附件，请检查文件内容。文本文件请使用 UTF-8 编码")
+            filename = "drawing" + suffix
         elif previous:
             try:
                 parent = root / uuid.UUID(previous).hex
@@ -135,8 +155,12 @@ def create_app(root):
             filename = conversation["filename"]
             source = parent / filename
             messages = conversation["messages"]
+        elif prompt:
+            filename = "drawing.txt"
+            data = prompt.encode("utf-8")
+            prompt = ""
         else:
-            abort(400, "请先添加 PDF 图纸")
+            abort(400, "请添加图纸或输入建模描述")
 
         identifier = uuid.uuid4()
         directory = root / identifier.hex
@@ -144,8 +168,9 @@ def create_app(root):
         if source:
             shutil.copyfile(source, directory / filename)
         else:
-            pdf.save(directory / filename)
-        messages.append(prompt)
+            (directory / filename).write_bytes(data)
+        if prompt:
+            messages.append(prompt)
         write_json(directory / "conversation.json", {"filename": filename, "messages": messages})
         write_json(directory / "status.json", {"status": "QUEUED"})
         executor.submit(run, directory, directory / filename, messages, config)

@@ -36,10 +36,10 @@ button,.button{border:0;border-radius:8px;background:#1957a5;color:#fff;padding:
 </details>
 <br>
 <section class="composer">
-<label class="drop" id="drop"><input type="file" name="pdf" accept=".pdf,application/pdf"><span id="file-label">拖入 PDF 图纸，或点击选择</span></label>
+<label class="drop" id="drop"><input type="file" name="drawing" accept=".pdf,.svg,.png,.jpg,.jpeg,.txt,.md"><span id="file-label">拖入 PDF、SVG、PNG、JPG 或文本文件，或点击选择</span></label>
 <label for="prompt">建模要求</label>
-<textarea id="prompt" name="prompt" required maxlength="8000" placeholder="例如：按图纸构建非序列模型，检查槽距和槽深。"></textarea>
-<div class="actions"><span class="muted" id="hint">添加 PDF 后发送建模要求</span><button id="send">发送</button></div>
+<textarea id="prompt" name="prompt" maxlength="8000" placeholder="例如：按图纸构建非序列模型，检查槽距和槽深。"></textarea>
+<div class="actions"><span class="muted" id="hint">可上传图纸，也可直接输入建模描述</span><button id="send">发送</button></div>
 </section>
 </form>
 <section id="thread" aria-label="建模对话"></section>
@@ -54,15 +54,15 @@ const send = document.querySelector("#send");
 let file, previous, lastFilename;
 function choose(candidate) {
   if (!candidate) return;
-  if (!/\.pdf$/i.test(candidate.name)) {
-    hint.textContent = "请选择 PDF 文件";
+  if (!/\.(pdf|svg|png|jpe?g|txt|md)$/i.test(candidate.name)) {
+    hint.textContent = "请选择 PDF、SVG、PNG、JPG、TXT 或 Markdown 文件";
     return;
   }
   file = candidate;
   fileLabel.textContent = candidate.name;
   hint.textContent = previous ? "发送后使用这张新图纸" : "已添加图纸";
 }
-form.elements.pdf.onchange = event => choose(event.target.files[0]);
+form.elements.drawing.onchange = event => choose(event.target.files[0]);
 for (const event of ["dragenter","dragover"]) drop.addEventListener(event, e => {
   e.preventDefault();
   drop.classList.add("over");
@@ -123,23 +123,23 @@ const stages = {QUEUED:"排队中",PREFLIGHT:"准备图纸",SPEC_VALIDATED:"方�
   RETRY:"正在返修",GATE_FAILED:"验收发现差异，正在处理",PIPELINE_FAILED:"构建失败，正在处理"};
 form.onsubmit = async event => {
   event.preventDefault();
-  if (!file && !previous) {
-    hint.textContent = "请先添加 PDF 图纸";
+  if (!file && !previous && !form.elements.prompt.value.trim()) {
+    hint.textContent = "请添加图纸或输入建模描述";
     return;
   }
   const data = new FormData(form);
-  data.delete("pdf");
-  if (file) data.append("pdf", file);
-  else data.append("previous", previous);
-  message("user", data.get("prompt") + "\n" + (file?.name || lastFilename));
+  data.delete("drawing");
+  if (file) data.append("drawing", file);
+  else if (previous) data.append("previous", previous);
+  message("user", [data.get("prompt"), file?.name || lastFilename].filter(Boolean).join("\n"));
   const {card, body} = message("agent", "正在提交");
   send.disabled = true;
   try {
     const {id} = await readJson(await fetch("/api/agent/chat", {method:"POST", body:data}));
-    lastFilename = file?.name || lastFilename;
+    lastFilename = file?.name || lastFilename || "文本描述";
     previous = id;
     file = undefined;
-    form.elements.pdf.value = "";
+    form.elements.drawing.value = "";
     form.elements.prompt.value = "";
     fileLabel.textContent = "沿用 " + lastFilename + " · 拖入或点击换图纸";
     hint.textContent = "可继续发送要求，更新当前模型";
