@@ -61,19 +61,6 @@ def local_tools(workspace, filename):
             return {"page": page, "text": source.get_text(clip=clip),
                     "png": base64.b64encode(image).decode("ascii")}
 
-    def object_conventions() -> dict:
-        """Describe the fixed adapter's operation fields and coordinate conventions."""
-        return {
-            "units": "millimeters; rotations in degrees",
-            "position": "Primitive origin is on the starting face. Unrotated extrusion runs along +Z.",
-            "box": "size=[X,Y,Z]; position centers the XY contour on its starting face.",
-            "cylinder": "radius (half diameter), length; position is the center of the starting face.",
-            "extrude": "points are local XY vertices; length is axial; holes are [x,y,radius].",
-            "subtract": "parents=[prior solid ID, prior cutter ID]; result is solid minus cutter.",
-            "union": "parents=[first prior solid ID, second prior solid ID].",
-            "repeat": "count and step are top-level operation fields; repeated IDs end in _0, _1, etc.",
-        }
-
     def validate_plan() -> dict:
         """Validate this run's declarative geometry plan."""
         from .responses import validate_spec
@@ -172,7 +159,6 @@ def local_tools(workspace, filename):
 
     return {
         "inspect_drawing": inspect_drawing,
-        "object_conventions": object_conventions,
         "expand_stepped_bore": expand_stepped_bore,
         "validate_plan": validate_plan,
         "build_model": build_model,

@@ -11,6 +11,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from .responses import ResponsesPlanner
+from .modeling_tools import call
 from .model import CodexCLIPlanner, Planner
 from .pipeline import PIPELINE, digest, read_json, run_script, stage_pdf, write_json
 from .state import GraphState
@@ -416,17 +417,30 @@ def build_graph(planner: Planner | None = None, *, harness_job=None):
                 previous_spec = read_json(Path(state["spec_path"]))
                 if state.get("user_prompt"):
                     prompt += "\nUser modeling instructions:\n" + state["user_prompt"]
-                options = {}
-                if (isinstance(planner, ResponsesPlanner) and planner.feature_tools
-                        and verification.is_file() and log.with_name("model.zos").is_file()):
-                    options["section_attempt"] = verification.parent
-                    prompt += ("\nIf the failure concerns local geometry, call measure_section at the "
-                               "axis and coordinate relevant to that failed feature before revising. "
-                               "Use the observed section to identify and update the affected operations.")
+                attempt_dir = verification.parent
+                geometry_evidence = attempt_dir / "native_geometry_evidence.json"
+                if (isinstance(planner, ResponsesPlanner) and geometry_evidence.is_file()
+                        and (attempt_dir / "model.zos").is_file()):
+                    geometry = read_json(geometry_evidence)
+                    if digest(attempt_dir / "model.zos") != geometry["model_sha256"]:
+                        raise ValueError("Section evidence does not match the built model")
+                    sections = geometry["sections"]
+                    prompt += "\nMeasured sections from the reopened model:\n" + json.dumps([
+                        {**section, "outline_points_mm": [
+                            loop[::max(1, (len(loop) + 127) // 128)] for loop in section["outline_points_mm"]
+                        ]}
+                        for section in sections
+                    ])
+                    lower, upper = geometry["bounds_mm"]
+                    section = call(Path(state["workspace"]), Path(state["staged_pdf"]).name,
+                                   "measure_section", attempt=attempt_dir.name, axis="Z",
+                                   coordinate=(lower[2] + upper[2]) / 2)
+                    section.pop("png", None)
+                    prompt += "\nWorkflow measurement at the model Z midpoint:\n" + json.dumps(section)
                 for correction in range(2):
                     planner.invoke(prompt, Path(state["workspace"]),
                                    f"llm_repair_{state['attempt']:02d}_{correction + 1}",
-                                   Path(state["staged_pdf"]), **options)
+                                   Path(state["staged_pdf"]))
                     try:
                         planner.validate(Path(state["spec_path"]), Path(state["staged_pdf"]).name)
                         revised = read_json(Path(state["spec_path"]))

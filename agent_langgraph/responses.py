@@ -90,8 +90,18 @@ def validate_spec(spec_path, filename):
     if not spec["features"] or not spec["source_trace"]:
         raise ValueError("drawing features and source trace are required")
     validate_assumptions(spec.get("assumptions", []))
-    if spec.get("fixture_acceptance") is None:
+    fixture = spec.get("fixture_acceptance")
+    if fixture is None:
         check_dimensions(spec)
+    else:
+        if not isinstance(fixture, dict):
+            raise ValueError("fixture_acceptance must be an object")
+        tolerance = fixture.get("dimensional_tolerance_mm")
+        if type(tolerance) not in (int, float) or not isfinite(tolerance) or tolerance < 0:
+            raise ValueError(
+                "fixture_acceptance.dimensional_tolerance_mm must be a finite nonnegative number. "
+                "Use the drawing or clarification, or record a justified tolerance assumption."
+            )
     candidates = spec["representation_candidates"]
     if not candidates or len({item["id"] for item in candidates}) != len(candidates):
         raise ValueError("candidate IDs must be present and unique")
@@ -185,13 +195,7 @@ class ResponsesPlanner:
         for name, png in views.items():
             content.append({"type": "input_text", "text": f"Model view: {name}"})
             content.append(self.image_content(base64.b64decode(png)))
-        if self.protocol == "responses" and self.feature_tools:
-            content.append({"type": "input_text", "text":
-                            "When default sections miss the bore, request one longitudinal section along its axis. "
-                            "Submit the verdict after the section results arrive."})
-            review = self.request(content, attempt, "verification_review", section_attempt=attempt)
-        else:
-            review = self.request(content, attempt, "verification_review")
+        review = self.request(content, attempt, "verification_review")
         additional = review["additional_assumptions"]
         validate_assumptions(additional)
         assumptions = [*assumptions, *additional]
@@ -228,7 +232,7 @@ class ResponsesPlanner:
             content.append(self.image_content(base64.b64decode(drawing["png"])))
         return content
 
-    def invoke(self, prompt, workspace, name, pdf=None, images=(), *, section_attempt=None):
+    def invoke(self, prompt, workspace, name, pdf=None, images=()):
         content = [{"type": "input_text", "text": prompt}]
         content.extend(self.drawing_content(pdf, workspace))
         if getattr(self, "clarification_context", None):
@@ -243,11 +247,13 @@ class ResponsesPlanner:
             "with seat, relief, holes. Represent each shape as [rectangle,[xmin,ymin,xmax,ymax]] "
             "or [circle,[x,y,diameter]]. Use the drawing, user clarification or recorded assumptions "
             "for targets. Preserve this acceptance specification during repair. "
+            "For fixture_acceptance, dimensional_tolerance_mm must be a finite nonnegative number, never null. "
+            "Use the drawing or clarification, or record a justified tolerance assumption. "
             "When fixture_acceptance is present, omit dimensional_targets and dimensional_tolerance_mm at the top level. "
             "For other parts, dimensional_targets is optional. If supplied, it must be a JSON object "
             "with only the keys extents_mm and/or bounds_mm. Example: "
             '{"dimensional_targets":{"extents_mm":[20,10,5],"bounds_mm":[[0,0,0],[20,10,5]]},"dimensional_tolerance_mm":0.1}. '
-            "Use null for any unknown component, and state the drawing basis or tolerance assumption in source_trace. "
+            "Use null for unknown bounds or extents components, and state the drawing basis or tolerance assumption in source_trace. "
             "Return one JSON object with source_pdf (exact input filename), units='mm', model_family, "
             "source_trace, features, validation, and representation_candidates. Each candidate has id and "
             "operations. Each operation has id, kind, optional position and rotation XYZ. Supported kinds: "
@@ -284,7 +290,7 @@ class ResponsesPlanner:
             payload.append({"type": "input_text", "text":
                 'Before estimating a missing dimension critical to geometry, return {"question":"your specific question"}. '
                 'If sufficient dimensions exist, return the plan directly.'})
-        result = self.request(payload, workspace, name, drawing=pdf, section_attempt=section_attempt)
+        result = self.request(payload, workspace, name, drawing=pdf)
         if can_ask and result.get("question") and "assumptions" not in result:
             question = str(result["question"])[:2000]
             answer = self.clarify(question)
@@ -302,7 +308,7 @@ class ResponsesPlanner:
         write_json(spec_path, result)
         return json.dumps(result)
 
-    def request(self, content, workspace, name, drawing=None, section_attempt=None):
+    def request(self, content, workspace, name, drawing=None):
         if self.protocol == "chat":
             if self.text_only and drawing and not any(
                 item["type"] == "input_text" and item["text"].startswith("Page ")
@@ -336,11 +342,6 @@ class ResponsesPlanner:
                     "required": ["page", "region"], "additionalProperties": False},
             }]
         if drawing and self.feature_tools:
-            body.setdefault("tools", []).append({
-                "type": "function", "name": "object_conventions",
-                "description": "Check supported operation fields and axis/position conventions before drafting geometry.",
-                "parameters": {"type": "object", "properties": {}},
-            })
             body["input"][0]["content"] = [*body["input"][0]["content"], {
                 "type": "input_text", "text":
                 "If the available drawing information defines a stepped bore, call expand_stepped_bore "
@@ -348,7 +349,7 @@ class ResponsesPlanner:
                 "call both tools together when the bore dimensions are already known.",
             }]
 
-            body["tools"].append({
+            body.setdefault("tools", []).append({
                 "type": "function", "name": "expand_stepped_bore",
                 "description": "Use for stepped bores. Append the returned operations verbatim after the target solid.",
                 "parameters": {"type": "object", "properties": {
@@ -361,14 +362,6 @@ class ResponsesPlanner:
                     "exit_distance": {"type": ["number", "null"]}},
                     "required": ["target", "result_id", "entrance", "direction", "segments"]},
             })
-        if section_attempt:
-            body.setdefault("tools", []).append({
-                "type": "function", "name": "measure_section",
-                "description": "Cut the reopened model perpendicular to an axis at the given coordinate in mm.",
-                "parameters": {"type": "object", "properties": {
-                    "axis": {"enum": ["X", "Y", "Z"]}, "coordinate": {"type": "number"}},
-                    "required": ["axis", "coordinate"]},
-            })
         rounds = 3 if self.feature_tools else 2
         for index in range(rounds):
             suffix = f"_tool_{index}" if index else ""
@@ -376,11 +369,9 @@ class ResponsesPlanner:
             calls = [item for item in result.get("output", []) if item["type"] == "function_call"]
             if not calls:
                 return self.parse(result)
-            if not (drawing or section_attempt) or index == rounds - 1:
+            if not drawing or index == rounds - 1:
                 raise ValueError("modeling tool call budget exhausted")
             content = []
-            if section_attempt:
-                calls.sort(key=lambda item: item["name"] != "measure_section")
             for item in calls[:4 if drawing else 2]:
                 try:
                     arguments = json.loads(item["arguments"])
@@ -388,22 +379,15 @@ class ResponsesPlanner:
                     if drawing and tool == "inspect_drawing" and set(arguments) == {"page", "region"}:
                         page = call(workspace, drawing.name, tool, caller="model", **arguments)
                         content.extend(self.drawing_page(page))
-                    elif drawing and self.feature_tools and tool in {"object_conventions", "expand_stepped_bore"}:
+                    elif drawing and self.feature_tools and tool == "expand_stepped_bore":
                         evidence = call(workspace, drawing.name, tool, caller="model", **arguments)
                         content.append({"type": "input_text", "text": tool + ": " + json.dumps(evidence)})
-                    elif section_attempt and tool == "measure_section" and set(arguments) == {"axis", "coordinate"}:
-                        evidence = call(section_attempt.parents[1], "unused.pdf", tool,
-                                        attempt=section_attempt.name, caller="model", **arguments)
-                        png = evidence.pop("png", None)
-                        content.append({"type": "input_text", "text": tool + ": " + json.dumps(evidence)})
-                        if png:
-                            content.append(self.image_content(base64.b64decode(png)))
                     else:
                         raise ValueError("unsupported tool arguments")
                 except (ValueError, TypeError) as exc:
                     content.append({"type": "input_text", "text": f"Drawing inspection failed: {exc}"})
             body["input"].append({"role": "user", "content": content})
-            if section_attempt or index == rounds - 2:
+            if index == rounds - 2:
                 body.pop("tools", None)
                 body["input"][-1]["content"].append({
                     "type": "input_text", "text": "Use the evidence above and return the required JSON now."})
