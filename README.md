@@ -14,6 +14,10 @@
 | --- | --- |
 | ![燕尾槽模型等轴图](docs/images/dovetail.png) | ![双槽模型等轴图](docs/images/twin-slots.png) |
 
+## 面试准备
+
+[100 道项目面试问答](docs/INTERVIEW_QA.md) 涵盖 LangGraph 编排、ZOS-API 执行、模型验收、返修和评测口径。
+
 ## Windows 环境
 
 - 安装 Windows 版 OpticStudio，并确认许可证支持 ZOS-API Standalone。已验证的版本是 OpticStudio 2023 R1。
